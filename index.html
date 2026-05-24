@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENTER COFFE - Good Coffe, Good Day</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdfaf7', 100: '#f7f0e6', 600: '#8c6239', 700: '#734d26', 800: '#5c3a21', 900: '#402412',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-coffee-50 text-gray-800 font-sans relative">
+
+    <div id="invoice-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border-t-8 border-coffee-700 max-h-[90vh] overflow-y-auto">
+            <div class="text-center border-b border-dashed border-gray-300 pb-4">
+                <h3 class="text-2xl font-bold text-coffee-900 tracking-wider">ENTER COFFE</h3>
+                <p class="text-xs text-gray-500">Jl. Kopi Nikmat No. 123, Asahan</p>
+                <p class="text-sm font-semibold text-green-600 mt-2">PESANAN BERHASIL DIKIRIM!</p>
+            </div>
+            
+            <div class="my-4 text-xs space-y-1 text-gray-600">
+                <div class="flex justify-between"><span>No. Nota:</span><span id="invoice-id" class="font-mono text-gray-900"></span></div>
+                <div class="flex justify-between"><span>Waktu:</span><span id="invoice-waktu" class="text-gray-900"></span></div>
+                <div class="flex justify-between"><span>Pelanggan:</span><span id="invoice-nama" class="font-semibold text-gray-900"></span></div>
+                <div class="flex justify-between"><span>No. Meja:</span><span id="invoice-meja" class="font-semibold text-gray-900"></span></div>
+                <div class="flex justify-between"><span>Metode:</span><span id="invoice-pembayaran" class="uppercase text-gray-900"></span></div>
+            </div>
+
+            <div id="invoice-items-list" class="border-b border-dashed border-gray-300 py-2 text-sm">
+                </div>
+
+            <div class="pt-3 text-sm space-y-1.5 font-mono">
+                <div class="flex justify-between text-gray-600"><span>Subtotal:</span><span id="invoice-subtotal">Rp 0</span></div>
+                <div class="flex justify-between text-gray-600"><span>Pajak (10%):</span><span id="invoice-tax">Rp 0</span></div>
+                <div class="flex justify-between text-lg font-bold text-coffee-900 pt-2 border-t border-gray-200"><span>TOTAL:</span><span id="invoice-total">Rp 0</span></div>
+            </div>
+
+            <div class="mt-6">
+                <button onclick="closeInvoiceModal()" class="block w-full text-center bg-coffee-700 hover:bg-coffee-800 text-white font-semibold py-2.5 rounded-xl transition shadow">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-coffee-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-xl font-bold tracking-wider text-coffee-900">ENTER COFFE</span>
+                <span class="text-xs text-coffee-600">Good Coffe, Good Day</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#home" class="hover:text-coffee-700 transition">HOME</a>
+                <a href="#about" class="hover:text-coffee-700 transition">ABOUT</a>
+                <a href="#menu" class="hover:text-coffee-700 transition">MENU</a>
+                <a href="#contact" class="hover:text-coffee-700 transition">CONTACT</a>
+            </div>
+            <div>
+                <a href="#menu" class="bg-coffee-700 hover:bg-coffee-800 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-md">ORDER NOW</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="relative bg-coffee-900 text-white py-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=1200');"></div>
+        <div class="relative max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-sm uppercase tracking-widest text-coffee-100 mb-3">GOOD COFFE, GOOD DAY</h2>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">GOOD COFFE<br><span class="text-amber-400">GOOD DAY</span></h1>
+            <p class="text-lg md:text-xl text-coffee-100 max-w-2xl mx-auto mb-10 font-light">Nikmati secangkir coffe terbaik dari biji pilihan dengan suasana yang tenang dan nyaman.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-coffee-900 font-bold px-8 py-3 rounded-full transition shadow-lg">LIHAT MENU</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="menu" class="py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <span class="text-coffee-600 font-semibold tracking-wider uppercase text-sm">OUR MENU</span>
+            <h2 class="text-3xl font-bold text-coffee-900 mt-1">MENU FAVORITE</h2>
+            <div class="w-16 h-1 bg-coffee-600 mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="flex justify-center space-x-2 md:space-x-4 mb-12 overflow-x-auto pb-2">
+            <button onclick="filterMenu('all')" id="btn-all" class="filter-btn bg-coffee-700 text-white px-6 py-2 rounded-full text-sm font-medium shadow transition">ALL</button>
+            <button onclick="filterMenu('coffe')" id="btn-coffe" class="filter-btn bg-white hover:bg-coffee-100 text-gray-700 px-6 py-2 rounded-full text-sm font-medium border border-gray-200 transition">COFFE</button>
+            <button onclick="filterMenu('non coffe')" id="btn-non-coffe" class="filter-btn bg-white hover:bg-coffee-100 text-gray-700 px-6 py-2 rounded-full text-sm font-medium border border-gray-200 transition">NON COFFE</button>
+            <button onclick="filterMenu('tea')" id="btn-tea" class="filter-btn bg-white hover:bg-coffee-100 text-gray-700 px-6 py-2 rounded-full text-sm font-medium border border-gray-200 transition">TEA</button>
+        </div>
+
+        <div id="menu-container" class="grid md:grid-cols-3 gap-8 mb-12">
+            </div>
+    </section>
+
+    <div id="floating-cart" class="fixed bottom-6 right-6 z-40 hidden">
+        <button onclick="toggleCartModal()" class="bg-amber-500 hover:bg-amber-600 text-coffee-900 font-bold p-4 rounded-full shadow-2xl flex items-center space-x-2 transition transform hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-count" class="bg-coffee-900 text-white text-xs px-2 py-1 rounded-full font-bold">0</span>
+        </button>
+    </div>
+
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden grid md:grid-cols-5 max-h-[90vh]">
+            
+            <div class="p-6 md:col-span-3 flex flex-col overflow-y-auto">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-coffee-900">Keranjang Belanja</h3>
+                    <button onclick="toggleCartModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">&times;</button>
+                </div>
+                <div id="cart-items-list" class="space-y-4 flex-grow overflow-y-auto pr-1">
+                    </div>
+                <div class="border-t pt-4 mt-4 space-y-1.5">
+                    <div class="flex justify-between text-sm text-gray-600"><span>Subtotal:</span><span id="summary-subtotal">Rp 0</span></div>
+                    <div class="flex justify-between text-sm text-gray-600"><span>Pajak PB1 (10%):</span><span id="summary-tax">Rp 0</span></div>
+                    <div class="flex justify-between font-bold text-lg text-coffee-900 pt-2 border-t"><span>Total Akhir:</span><span id="summary-total">Rp 0</span></div>
+                </div>
+            </div>
+
+            <div class="bg-coffee-100 p-6 md:col-span-2 flex flex-col justify-between border-t md:border-t-0 md:border-l border-coffee-200 overflow-y-auto">
+                <div>
+                    <h3 class="text-lg font-bold text-coffee-900 mb-4">Data Pemesan</h3>
+                    <form id="checkout-form" onsubmit="handleCheckout(event)">
+                        <div class="mb-3">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
+                            <input type="text" id="customer_name" required placeholder="Nama Anda" class="w-full bg-white rounded-xl px-3 py-2 text-sm border focus:outline-none focus:border-coffee-700">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor Meja / Takeaway</label>
+                            <input type="text" id="table_number" required placeholder="Contoh: Meja 05 / Dine In" class="w-full bg-white rounded-xl px-3 py-2 text-sm border focus:outline-none focus:border-coffee-700">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Metode Pembayaran</label>
+                            <select id="payment_method" class="w-full bg-white rounded-xl px-3 py-2 text-sm border focus:outline-none focus:border-coffee-700">
+                                <option value="kasir">Bayar di Kasir (Cash)</option>
+                                <option value="qris">QRIS / E-Wallet</option>
+                                <option value="transfer">Transfer Bank</option>
+                            </select>
+                        </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="w-full bg-coffee-700 hover:bg-coffee-800 text-white font-bold py-3 rounded-xl transition shadow-md">
+                        Konfirmasi & Pesan
+                    </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-coffee-900 text-gray-300 pt-10 pb-6 text-center text-xs">
+        <p>&copy; 2026 ENTER COFFE. All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // 1. DATA PRODUK (Pindahan dari PHP Array ke JS Array)
+        const menuItems = [
+            {id: 1, nama: 'Espresso', kategori: 'coffe', deskripsi: 'Kopi pekat dengan cita rasa kuat dan aroma khas.', harga: 20000, gambar: 'Espresso.jpg'},
+            {id: 2, nama: 'Cappuccino', kategori: 'coffe', deskripsi: 'Perpaduan seimbang antara espresso, susu panas, dan busa mikro.', harga: 28000, gambar: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=400'},
+            {id: 3, nama: 'Caramel Latte', kategori: 'coffe', deskripsi: 'Susu lembut berpadu dengan espresso dan sentuhan sirup karamel.', harga: 30000, gambar: 'Caramel Latte.jpg'},
+            {id: 4, nama: 'Americano', kategori: 'coffe', deskripsi: 'Double shot espresso yang diencerkan dengan air panas.', harga: 22000, gambar: 'Americano.jpg'},
+            {id: 5, nama: 'Mochaccino', kategori: 'coffe', deskripsi: 'Kombinasi sempurna espresso, susu, dan sirup cokelat premium.', harga: 32000, gambar: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&q=80&w=400'},
+            {id: 6, nama: 'Matcha Latte', kategori: 'non coffe', deskripsi: 'Teh hijau Jepang bubuk murni yang diseduh dengan susu segar.', harga: 27000, gambar: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400'},
+            {id: 7, nama: 'Premium Chocolate', kategori: 'non coffe', deskripsi: 'Minuman cokelat pekat nan kaya rasa, disajikan hangat/dingin.', harga: 26000, gambar: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400'},
+            {id: 8, nama: 'Red Velvet Latte', kategori: 'non coffe', deskripsi: 'Sensasi rasa kue red velvet yang manis dan lembut.', harga: 28000, gambar: 'Red Velvet Latte.jpg'},
+            {id: 9, nama: 'Taro Milkshake', kategori: 'non coffe', deskripsi: 'Minuman rasa talas ungu yang khas, manis, dan krimi.', harga: 25000, gambar: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400'},
+            {id: 10, nama: 'Vanilla Cookies Cream', kategori: 'non coffe', deskripsi: 'Blend vanilla dengan taburan remahan biskuit cokelat renyah.', harga: 30000, gambar: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&q=80&w=400'},
+            {id: 11, nama: 'Earl Grey Tea', kategori: 'tea', deskripsi: 'Teh hitam klasik dengan aroma minyak bergamot yang menenangkan.', harga: 18000, gambar: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&q=80&w=400'},
+            {id: 12, nama: 'Lemon Black Tea', kategori: 'tea', deskripsi: 'Kombinasi menyegarkan dari teh hitam dan perasan lemon segar.', harga: 20000, gambar: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=400'},
+            {id: 13, nama: 'Lychee Iced Tea', kategori: 'tea', deskripsi: 'Teh es manis yang dipadukan dengan kesegaran buah leci asli.', harga: 24000, gambar: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400'},
+            {id: 14, nama: 'Chamomile Mint', kategori: 'tea', deskripsi: 'Teh herbal bunga chamomile dengan sensasi dingin daun mint.', harga: 22000, gambar: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=400'},
+            {id: 15, nama: 'Thai Green Tea', kategori: 'tea', deskripsi: 'Teh hijau Thailand beraroma wangi dengan susu kental manis.', harga: 23000, gambar: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&q=80&w=400'}
+        ];
+
+        // Buat mapping objek cepat untuk lookup harga & nama
+        const menuPrices = {};
+        menuItems.forEach(item => {
+            menuPrices[item.id] = { nama: item.nama, harga: item.harga };
+        });
+
+        // State Keranjang Belanja { item_id: kuantitas }
+        let cart = {};
+
+        // 2. GENERATE TAMPILAN KARTU MENU SAAT PAGE LOAD
+        function renderMenuGrid() {
+            const container = document.getElementById('menu-container');
+            let htmlStr = '';
+            
+            menuItems.forEach(item => {
+                htmlStr += `
+                    <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-coffee-100 flex flex-col h-full" data-category="${item.kategori}">
+                        <img src="${item.gambar}" alt="${item.nama}" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-coffee-900 mb-2">${item.nama}</h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">${item.deskripsi}</p>
+                            <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                <span class="text-lg font-bold text-coffee-700">Rp ${item.harga.toLocaleString('id-ID')}</span>
+                                <button onclick="addToCart(${item.id})" class="bg-coffee-100 hover:bg-coffee-700 text-coffee-800 hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition flex items-center space-x-1">
+                                    <span>+ Tambah</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlStr;
+        }
+
+        // Panggil render saat halaman siap
+        renderMenuGrid();
+
+        // 3. FILTERING KATEGORI MENU
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-coffee-700', 'text-white', 'shadow');
+                btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+            });
+            
+            const activeId = 'btn-' + category.replace(' ', '-');
+            const activeBtn = document.getElementById(activeId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                activeBtn.classList.add('bg-coffee-700', 'text-white', 'shadow');
+            }
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. MANAGEMENT KERANJANG
+        function addToCart(id) {
+            if (cart[id]) {
+                cart[id] += 1;
+            } else {
+                cart[id] = 1;
+            }
+            updateCartUI();
+            
+            // Animasi memantul kecil pada tombol melayang keranjang
+            const floatingCart = document.getElementById('floating-cart');
+            floatingCart.classList.add('animate-bounce');
+            setTimeout(() => floatingCart.classList.remove('animate-bounce'), 500);
+        }
+
+        function changeQty(id, delta) {
+            if (cart[id]) {
+                cart[id] += delta;
+                if (cart[id] <= 0) {
+                    delete cart[id];
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const floatingCart = document.getElementById('floating-cart');
+            const itemsList = document.getElementById('cart-items-list');
+            
+            let totalItems = 0;
+            let subtotal = 0;
+            let htmlHTML = '';
+
+            for (const id in cart) {
+                totalItems += cart[id];
+                const itemCost = menuPrices[id].harga * cart[id];
+                subtotal += itemCost;
+
+                htmlHTML += `
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl border">
+                        <div class="max-w-[60%]">
+                            <h4 class="font-bold text-sm text-coffee-900">${menuPrices[id].nama}</h4>
+                            <p class="text-xs text-gray-500">Rp ${menuPrices[id].harga.toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center bg-white border rounded-lg overflow-hidden">
+                                <button onclick="changeQty(${id}, -1)" class="px-2.5 py-1 text-gray-600 hover:bg-gray-100 font-bold text-sm">-</button>
+                                <span class="px-3 py-1 text-sm font-semibold">${cart[id]}</span>
+                                <button onclick="changeQty(${id}, 1)" class="px-2.5 py-1 text-gray-600 hover:bg-gray-100 font-bold text-sm">+</button>
+                            </div>
+                            <span class="text-sm font-mono font-bold text-gray-700 min-w-[70px] text-right">Rp ${itemCost.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            cartCount.innerText = totalItems;
+            if (totalItems > 0) {
+                floatingCart.classList.remove('hidden');
+            } else {
+                floatingCart.classList.add('hidden');
+                document.getElementById('cart-modal').classList.add('hidden');
+            }
+
+            itemsList.innerHTML = htmlHTML || '<p class="text-center text-gray-400 text-sm py-8">Keranjang Anda kosong.</p>';
+            
+            const tax = subtotal * 0.1;
+            const grandTotal = subtotal + tax;
+
+            document.getElementById('summary-subtotal').innerText = 'Rp ' + subtotal.toLocaleString('id-ID');
+            document.getElementById('summary-tax').innerText = 'Rp ' + tax.toLocaleString('id-ID');
+            document.getElementById('summary-total').innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // 5. PROSES SIMULASI SUBMIT CHECKOUT DI SISI CLIENT
+        function handleCheckout(event) {
+            event.preventDefault(); // Mencegah reload halaman default form
+
+            const cName = document.getElementById('customer_name').value;
+            const tNumber = document.getElementById('table_number').value;
+            const pMethod = document.getElementById('payment_method').value;
+
+            if (Object.keys(cart).length === 0) {
+                alert('Keranjang belanja Anda masih kosong!');
+                return;
+            }
+
+            // Hitung kalkulasi akhir nota
+            let subtotal = 0;
+            let invoiceItemsHtml = '';
+
+            for (const id in cart) {
+                const itemTotal = menuPrices[id].harga * cart[id];
+                subtotal += itemTotal;
+
+                invoiceItemsHtml += `
+                    <div class="flex justify-between items-start my-1.5">
+                        <div class="max-w-[70%]">
+                            <p class="font-medium text-gray-900">${menuPrices[id].nama}</p>
+                            <p class="text-xs text-gray-500">${cart[id]} x Rp ${menuPrices[id].harga.toLocaleString('id-ID')}</p>
+                        </div>
+                        <span class="font-mono text-gray-900">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+            }
+
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            // Generate metadata nota waktu & id acak
+            const now = new Date();
+            const opsiWaktu = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            const waktuString = now.toLocaleDateString('id-ID', opsiWaktu);
+            const orderIdRandom = 'INV-' + Math.floor(Date.now() / 1000);
+
+            // Pasang data ke struk modal invoice
+            document.getElementById('invoice-id').innerText = orderIdRandom;
+            document.getElementById('invoice-waktu').innerText = waktuString;
+            document.getElementById('invoice-nama').innerText = cName;
+            document.getElementById('invoice-meja').innerText = tNumber;
+            document.getElementById('invoice-pembayaran').innerText = pMethod;
+            document.getElementById('invoice-items-list').innerHTML = invoiceItemsHtml;
+            
+            document.getElementById('invoice-subtotal').innerText = 'Rp ' + subtotal.toLocaleString('id-ID');
+            document.getElementById('invoice-tax').innerText = 'Rp ' + tax.toLocaleString('id-ID');
+            document.getElementById('invoice-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
+
+            // Sembunyikan modal keranjang, tampilkan struk pembayaran sukses
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.getElementById('invoice-modal').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() {
+            // Kosongkan keranjang & reset form data pemesan
+            cart = {};
+            document.getElementById('checkout-form').reset();
+            updateCartUI();
+            
+            // Sembunyikan modal struk belanja
+            document.getElementById('invoice-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
